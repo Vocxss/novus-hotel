@@ -6,9 +6,9 @@ export function NavbarSkeleton() {
       <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between px-4 sm:px-8">
         <Skeleton className="h-7 w-36 rounded-full" />
         <div className="flex items-center gap-2">
+          <Skeleton className="hidden sm:block h-8 w-20 rounded-full" />
+          <Skeleton className="hidden sm:block h-8 w-24 rounded-full" />
           <Skeleton className="h-8 w-20 rounded-full" />
-          <Skeleton className="h-8 w-24 rounded-full" />
-          <Skeleton className="h-8 w-24 rounded-full" />
         </div>
       </div>
     </header>
