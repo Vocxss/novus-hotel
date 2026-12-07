@@ -328,9 +328,6 @@ export function HomeClient({
             <h2 className="text-2xl font-normal tracking-editorial sm:text-[34px] leading-tight">
               Katalog Tipe Kamar
             </h2>
-            <span className="text-sm text-muted-foreground">
-              {tipeList.length} kategori terstandarisasi
-            </span>
           </div>
 
           <div className="grid gap-5 md:grid-cols-3">
@@ -367,7 +364,7 @@ export function HomeClient({
           </div>
         </section>
       </main>
-      <Footer/>
+      <Footer />
     </div>
   );
 }

@@ -1,5 +1,8 @@
 "use client";
 
+import { Badge } from "@/components/ui/badge";
+import { canAccess } from "@/lib/auth";
+import { cn } from "@/lib/utils";
 import {
   BedDouble,
   CalendarDays,
@@ -17,9 +20,6 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Badge } from "@/components/ui/badge";
-import { canAccess } from "@/lib/auth";
-import { cn } from "@/lib/utils";
 
 const OPERATIONAL_LINKS = [
   { href: "/admin", label: "Ringkasan", icon: LayoutDashboard },
@@ -102,31 +102,16 @@ export function AdminShell({
   }).format(new Date());
 
   const navContent = (
-    <div className="flex h-full flex-col justify-between p-5">
+    <div className="flex h-screen fixed top-0 flex-col justify-between p-5">
       <div className="space-y-6">
         <Link href="/admin" className="flex items-center gap-2.5">
-          <span className="flex size-7 items-center justify-center rounded-full bg-accent/15">
-            <span className="size-3 rounded-full bg-accent" />
-          </span>
-          <span className="text-base font-bold tracking-editorial text-foreground">
-            novus.hotel
+          <span className="text-xl font-bold tracking-editorial text-foreground">
+            Novus Hotel
           </span>
         </Link>
 
-        <div>
-          <div className="text-xl font-medium tracking-editorial leading-snug text-foreground">
-            Halo, {user?.name?.split(" ")[0] || "Tim"}
-          </div>
-          <div className="text-xs text-muted-foreground capitalize">
-            Novus Hotel · {user?.role || "front desk"}
-          </div>
-        </div>
-
         <nav className="space-y-5">
           <div className="space-y-1">
-            <div className="px-3 text-[10px] font-medium uppercase tracking-widest text-muted-foreground">
-              Operasional
-            </div>
             {opLinks.map((item) => {
               const Icon = item.icon;
               const active = pathname === item.href;
@@ -166,9 +151,6 @@ export function AdminShell({
 
           {masterLinks.length > 0 && (
             <div className="space-y-1">
-              <div className="px-3 text-[10px] font-medium uppercase tracking-widest text-muted-foreground">
-                Master Data
-              </div>
               {masterLinks.map((item) => {
                 const Icon = item.icon;
                 const active = pathname === item.href;
@@ -197,42 +179,6 @@ export function AdminShell({
       </div>
 
       <div className="space-y-3 pt-6">
-        <div className="rounded-[20px] border border-border/80 bg-card p-4 space-y-2.5">
-          <div className="flex items-center justify-between text-xs">
-            <span className="font-medium text-foreground">Status Unit</span>
-            <span className="text-muted-foreground tabular-nums">
-              {totalKamar} kamar
-            </span>
-          </div>
-          <div className="flex h-2 w-full overflow-hidden rounded-full bg-muted">
-            <div className="bg-accent" style={{ width: `${pctTerisi}%` }} />
-            <div
-              className="bg-obsidian/70"
-              style={{ width: `${pctTersedia}%` }}
-            />
-          </div>
-          <div className="space-y-1 text-xs">
-            <div className="flex items-center justify-between">
-              <span className="flex items-center gap-1.5 text-muted-foreground">
-                <span className="size-1.5 rounded-full bg-accent" />
-                Terisi
-              </span>
-              <span className="font-mono font-medium tabular-nums">
-                {stats?.kamar_terisi ?? 0}
-              </span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="flex items-center gap-1.5 text-muted-foreground">
-                <span className="size-1.5 rounded-full bg-obsidian" />
-                Tersedia
-              </span>
-              <span className="font-mono font-medium tabular-nums">
-                {stats?.kamar_tersedia ?? 0}
-              </span>
-            </div>
-          </div>
-        </div>
-
         <Link
           href="/"
           className="flex items-center justify-between rounded-full border border-border/80 bg-card px-4 py-2 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"

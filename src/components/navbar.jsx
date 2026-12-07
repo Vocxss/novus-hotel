@@ -52,7 +52,7 @@ export function Navbar({ initialUser = null }) {
       <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between px-4 sm:px-8">
         <div className="flex items-center gap-5">
           <Link href="/" className="flex items-center gap-2.5 group">
-            <span className="text-base font-bold tracking-editorial text-foreground">
+            <span className="text-xl font-bold tracking-editorial text-foreground">
               Novus Hotel
             </span>
           </Link>
