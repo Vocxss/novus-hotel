@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 760" width="1180" height="760" role="img" aria-label="Flowchart Sistem Novus Hotel">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#181411"/>
+    </marker>
+    <marker id="arrow-ember" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fa5c40"/>
+    </marker>
+  </defs>
+
+  <rect width="1180" height="760" rx="24" fill="#faf6ef"/>
+  <rect x="1" y="1" width="1178" height="758" rx="23" fill="none" stroke="#e6e0d6" stroke-width="2"/>
+
+  <text x="48" y="54" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#181411">
+    Flowchart Alur Reservasi &amp; Operasional Novus Hotel
+  </text>
+  <text x="48" y="80" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" fill="#76716b">
+    Alur sisi Pelanggan (kiri) dan alur operasional Staf Resepsionis / Admin (kanan) dengan transaksi SQL atomik
+  </text>
+
+  <!-- Left Column: Alur Pelanggan -->
+  <rect x="44" y="108" width="528" height="612" rx="20" fill="#ffffff" stroke="#e6e0d6" stroke-width="1.5"/>
+  <rect x="64" y="128" width="210" height="30" rx="15" fill="#181411"/>
+  <text x="169" y="148" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#ffffff">
+    1. ALUR TAMU (PELANGGAN)
+  </text>
+
+  <g font-family="system-ui, sans-serif" text-anchor="middle">
+    <rect x="118" y="180" width="380" height="58" rx="16" fill="#faf6ef" stroke="#181411" stroke-width="1.5"/>
+    <text x="308" y="205" font-size="14" font-weight="600" fill="#181411">Beranda &amp; Katalog Kamar (/)</text>
+    <text x="308" y="225" font-size="12" fill="#76716b">Filter tanggal, tipe, &amp; kapasitas via /api/kamar/available</text>
+
+    <line x1="308" y1="238" x2="308" y2="268" stroke="#181411" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <rect x="118" y="272" width="380" height="58" rx="16" fill="#faf6ef" stroke="#181411" stroke-width="1.5"/>
+    <text x="308" y="297" font-size="14" font-weight="600" fill="#181411">Proxy RBAC &amp; Login (/login)</text>
+    <text x="308" y="317" font-size="12" fill="#76716b">Akses /booking khusus role pelanggan (staf/admin ditolak)</text>
+
+    <line x1="308" y1="330" x2="308" y2="360" stroke="#181411" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <rect x="118" y="364" width="380" height="62" rx="16" fill="#faf6ef" stroke="#181411" stroke-width="1.5"/>
+    <text x="308" y="390" font-size="14" font-weight="600" fill="#181411">Form Pemesanan (/booking)</text>
+    <text x="308" y="410" font-size="12" fill="#76716b">Validasi NIK 16 digit, nama tanpa angka, telp, &amp; tanggal</text>
+
+    <line x1="308" y1="426" x2="308" y2="456" stroke="#181411" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <polygon points="308,460 478,504 308,548 138,504" fill="#fff1e6" stroke="#fa5c40" stroke-width="1.8"/>
+    <text x="308" y="500" font-size="13" font-weight="700" fill="#181411">Cek Anti-Bentrok Jadwal</text>
+    <text x="308" y="518" font-size="11" fill="#b44c16">Row Lock (FOR UPDATE) di PostgreSQL</text>
+
+    <line x1="478" y1="504" x2="532" y2="504" stroke="#fa5c40" stroke-width="1.8"/>
+    <text x="504" y="495" font-size="11" font-weight="700" fill="#c23a22">Bentrok</text>
+    <rect x="406" y="544" width="146" height="44" rx="12" fill="#fdecea" stroke="#b42318" stroke-width="1.2"/>
+    <text x="479" y="570" font-size="12" font-weight="600" fill="#b42318">Tolak HTTP 409</text>
+    <line x1="532" y1="504" x2="532" y2="544" stroke="#fa5c40" stroke-width="1.8" marker-end="url(#arrow-ember)"/>
+
+    <line x1="308" y1="548" x2="308" y2="594" stroke="#181411" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <text x="272" y="576" font-size="11" font-weight="700" fill="#1d6b34">Aman</text>
+
+    <rect x="92" y="598" width="432" height="94" rx="16" fill="#181411"/>
+    <text x="308" y="626" font-size="14" font-weight="600" fill="#ffffff">Transaksi Atomik (BEGIN ... COMMIT)</text>
+    <text x="308" y="647" font-size="12" fill="#d9d9d9">1. Simpan/ambil tamu · 2. Kunci total_harga historis</text>
+    <text x="308" y="666" font-size="12" fill="#fa5c40">3. Reservasi: Dipesan · 4. Pembayaran: Tidak Lunas</text>
+  </g>
+
+  <!-- Right Column: Alur Operasional Staf & Admin -->
+  <rect x="608" y="108" width="528" height="612" rx="20" fill="#ffffff" stroke="#e6e0d6" stroke-width="1.5"/>
+  <rect x="628" y="128" width="278" height="30" rx="15" fill="#fa5c40"/>
+  <text x="767" y="148" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#ffffff">
+    2. ALUR OPERASIONAL (STAF &amp; ADMIN)
+  </text>
+
+  <g font-family="system-ui, sans-serif" text-anchor="middle">
+    <rect x="682" y="180" width="380" height="58" rx="16" fill="#faf6ef" stroke="#181411" stroke-width="1.5"/>
+    <text x="872" y="205" font-size="14" font-weight="600" fill="#181411">Dashboard &amp; Meja Front Desk (/admin/reservasi)</text>
+    <text x="872" y="225" font-size="12" fill="#76716b">Cari tamu/kamar, filter status, paginasi tabel</text>
+
+    <line x1="872" y1="238" x2="872" y2="268" stroke="#181411" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <rect x="668" y="272" width="408" height="74" rx="16" fill="#fff1e6" stroke="#fa5c40" stroke-width="1.5"/>
+    <text x="872" y="297" font-size="14" font-weight="600" fill="#181411">Catat Pembayaran (POST /api/pembayaran)</text>
+    <text x="872" y="317" font-size="12" fill="#57534e">Nominal terkunci = total_harga · Status: Lunas / Tidak Lunas</text>
+    <text x="872" y="335" font-size="12" font-weight="600" fill="#c23a22">Otomatis: Reservasi → Checked-In &amp; Kamar → Terisi</text>
+
+    <line x1="872" y1="346" x2="872" y2="376" stroke="#181411" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <polygon points="872,380 1044,424 872,468 700,424" fill="#faf6ef" stroke="#181411" stroke-width="1.8"/>
+    <text x="872" y="420" font-size="13" font-weight="700" fill="#181411">Proses Check-Out?</text>
+    <text x="872" y="438" font-size="11" fill="#76716b">Validasi Pembayaran = Lunas</text>
+
+    <line x1="1044" y1="424" x2="1096" y2="424" stroke="#fa5c40" stroke-width="1.8"/>
+    <text x="1068" y="415" font-size="11" font-weight="700" fill="#c23a22">Belum</text>
+    <rect x="970" y="468" width="148" height="44" rx="12" fill="#fdecea" stroke="#b42318" stroke-width="1.2"/>
+    <text x="1044" y="494" font-size="12" font-weight="600" fill="#b42318">Tolak HTTP 400</text>
+    <line x1="1096" y1="424" x2="1096" y2="468" stroke="#fa5c40" stroke-width="1.8" marker-end="url(#arrow-ember)"/>
+
+    <line x1="872" y1="468" x2="872" y2="514" stroke="#181411" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <text x="836" y="496" font-size="11" font-weight="700" fill="#1d6b34">Lunas</text>
+
+    <rect x="682" y="518" width="380" height="62" rx="16" fill="#e7f6e9" stroke="#1d6b34" stroke-width="1.5"/>
+    <text x="872" y="544" font-size="14" font-weight="600" fill="#1d6b34">Check-Out Selesai</text>
+    <text x="872" y="564" font-size="12" fill="#1d6b34">Status Reservasi → Checked-Out · Kamar → Tersedia</text>
+
+    <line x1="872" y1="580" x2="872" y2="610" stroke="#181411" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <rect x="654" y="614" width="436" height="78" rx="16" fill="#181411"/>
+    <text x="872" y="642" font-size="14" font-weight="600" fill="#ffffff">Master Data, Pengguna, &amp; Laporan Excel (Admin)</text>
+    <text x="872" y="663" font-size="12" fill="#d9d9d9">Kelola Kamar/Tipe, Tamu, Pengguna (Staf/Tamu), &amp; Unduh .xlsx</text>
+  </g>
+</svg>
