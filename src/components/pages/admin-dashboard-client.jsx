@@ -1,7 +1,9 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, FileSpreadsheet } from "lucide-react";
 import Link from "next/link";
+import { useState } from "react";
+import { toast } from "sonner";
 import { AdminShell } from "@/components/admin-shell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -20,9 +22,35 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { ROLES } from "@/lib/auth";
 import { formatRupiah } from "@/lib/utils";
 
 export function AdminDashboardClient({ initialUser, initialData }) {
+  const [exporting, setExporting] = useState(false);
+  const isAdmin = initialUser?.role === ROLES.ADMIN;
+
+  async function handleExportExcel() {
+    setExporting(true);
+    try {
+      const res = await fetch("/api/laporan/export");
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.error || "Gagal mengunduh laporan Excel.");
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `laporan-novus-hotel-${new Date().toISOString().slice(0, 10)}.xlsx`;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast.success("Laporan Excel berhasil diunduh.");
+    } catch (err) {
+      toast.error(err.message);
+    } finally {
+      setExporting(false);
+    }
+  }
   const ringkasan = initialData?.ringkasan || {};
   const totalUnit =
     Number(ringkasan.kamar_tersedia || 0) +
@@ -42,9 +70,22 @@ export function AdminDashboardClient({ initialUser, initialData }) {
       initialUser={initialUser}
       initialStats={ringkasan}
       action={
-        <Link href="/admin/reservasi">
-          <Button size="sm">Kelola Reservasi</Button>
-        </Link>
+        <div className="flex items-center gap-2">
+          {isAdmin && (
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={handleExportExcel}
+              disabled={exporting}
+            >
+              <FileSpreadsheet className="size-4" />
+              {exporting ? "Menyiapkan..." : "Unduh Excel"}
+            </Button>
+          )}
+          <Link href="/admin/reservasi">
+            <Button size="sm">Kelola Reservasi</Button>
+          </Link>
+        </div>
       }
     >
       <div className="space-y-5">
