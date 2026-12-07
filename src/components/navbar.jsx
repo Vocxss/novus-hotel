@@ -1,5 +1,8 @@
 "use client";
 
+import { Badge } from "@/components/ui/badge";
+import { canAccess } from "@/lib/auth";
+import { cn } from "@/lib/utils";
 import {
   CalendarCheck,
   ChevronDown,
@@ -13,9 +16,6 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { Badge } from "@/components/ui/badge";
-import { canAccess } from "@/lib/auth";
-import { cn } from "@/lib/utils";
 
 export function Navbar({ initialUser = null }) {
   const pathname = usePathname();
@@ -52,17 +52,10 @@ export function Navbar({ initialUser = null }) {
       <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between px-4 sm:px-8">
         <div className="flex items-center gap-5">
           <Link href="/" className="flex items-center gap-2.5 group">
-            <span className="flex size-7 items-center justify-center rounded-full bg-accent/15">
-              <span className="size-3 rounded-full bg-accent transition-transform group-hover:scale-110" />
-            </span>
             <span className="text-base font-bold tracking-editorial text-foreground">
-              novus.hotel
+              Novus Hotel
             </span>
           </Link>
-          <div className="hidden items-center gap-3 border-l border-border pl-5 text-xs text-muted-foreground sm:flex">
-            <span>Boutique Stay</span>
-            <span className="text-foreground font-medium">IDR (Rp)</span>
-          </div>
         </div>
 
         <nav className="flex items-center gap-1 sm:gap-2">

@@ -1,4 +1,4 @@
-import { DM_Sans, JetBrains_Mono } from "next/font/google";
+import { DM_Sans, Geist_Mono } from "next/font/google";
 import { Toaster } from "sonner";
 import "./globals.css";
 
@@ -8,8 +8,9 @@ const dmSans = DM_Sans({
   subsets: ["latin"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const jetbrainsMono = Geist_Mono({
   variable: "--font-jetbrains-mono",
+  weight: ["400", "500", "700"],
   subsets: ["latin"],
 });
 

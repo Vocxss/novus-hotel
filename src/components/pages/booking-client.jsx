@@ -1,9 +1,5 @@
 "use client";
 
-import { CheckCircle2 } from "lucide-react";
-import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { toast } from "sonner";
 import { Navbar } from "@/components/navbar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -23,6 +19,11 @@ import {
   stripDigits,
   validateReservasiInput,
 } from "@/lib/validation";
+import { CheckCircle2 } from "lucide-react";
+import Link from "next/link";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { toast } from "sonner";
+import { Footer } from "../footer";
 
 export function BookingClient({
   initialUser,
@@ -374,6 +375,7 @@ export function BookingClient({
           </div>
         )}
       </main>
+      <Footer />
     </div>
   );
 }

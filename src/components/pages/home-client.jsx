@@ -1,5 +1,13 @@
 "use client";
 
+import { Navbar } from "@/components/navbar";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import { canAccess } from "@/lib/auth";
+import { formatRupiah, hitungMalam } from "@/lib/utils";
+import { onlyDigits } from "@/lib/validation";
 import {
   BedDouble,
   Calendar,
@@ -15,14 +23,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
-import { Navbar } from "@/components/navbar";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
-import { canAccess } from "@/lib/auth";
-import { formatRupiah, hitungMalam } from "@/lib/utils";
-import { onlyDigits } from "@/lib/validation";
+import { Footer } from "../footer";
 
 function getRoomImage(namaTipe = "") {
   const lower = namaTipe.toLowerCase();
@@ -366,6 +367,7 @@ export function HomeClient({
           </div>
         </section>
       </main>
+      <Footer/>
     </div>
   );
 }
