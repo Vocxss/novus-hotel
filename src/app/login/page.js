@@ -15,9 +15,8 @@ export default function LoginPage() {
       <main className="mx-auto flex w-full max-w-[1360px] flex-1 items-center px-4 py-12 sm:px-8">
         <Suspense
           fallback={
-            <div className="mx-auto grid w-full max-w-4xl gap-6 lg:grid-cols-2">
-              <Skeleton className="h-80 w-full rounded-[20px]" />
-              <Skeleton className="h-80 w-full rounded-[20px]" />
+            <div className="mx-auto w-full max-w-md">
+              <Skeleton className="h-96 w-full rounded-[20px]" />
             </div>
           }
         >

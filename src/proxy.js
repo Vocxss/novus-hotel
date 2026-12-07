@@ -11,7 +11,7 @@ export async function proxy(request) {
   const token = request.cookies.get(SESSION_COOKIE)?.value;
   const user = await verifySession(token);
 
-  if (pathname === "/login") {
+  if (pathname === "/login" || pathname === "/register") {
     if (user) {
       return NextResponse.redirect(
         new URL(defaultHomeForRole(user.role), request.url),
@@ -34,5 +34,5 @@ export async function proxy(request) {
 }
 
 export const config = {
-  matcher: ["/booking/:path*", "/admin/:path*", "/login"],
+  matcher: ["/booking/:path*", "/admin/:path*", "/login", "/register"],
 };
